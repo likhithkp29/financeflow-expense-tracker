@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Analytics & Budget | FinanceFlow</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <h1>FinanceFlow</h1>
+      <p class="subtitle">Personal Finance & Expense Tracker</p>
+    </div>
+    <nav class="nav-links">
+      <a href="index.html" class="nav-link">Dashboard</a>
+      <a href="transactions.html" class="nav-link">Transactions</a>
+      <a href="analytics.html" class="nav-link active">Analytics</a>
+      <a href="data.html" class="nav-link">Data & Export</a>
+    </nav>
+    <div class="topbar-actions">
+      <button id="navLoadSampleBtn" class="btn btn-secondary">Load Sample Data</button>
+      <button id="themeToggle" class="btn btn-outline">Dark Mode</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="page-header">
+      <div>
+        <h2>Analytics & Monthly Budget</h2>
+        <p class="subtitle">Track spending limits and category-wise breakdown</p>
+      </div>
+    </div>
+
+    <section class="card budget-section">
+      <div class="budget-header">
+        <h3>Monthly Spending Budget</h3>
+        <div class="budget-controls">
+          <input type="number" id="budgetInput" placeholder="Set limit (₹)" min="1" />
+          <button id="saveBudgetBtn" class="btn btn-primary">Set Limit</button>
+        </div>
+      </div>
+      <div class="progress-track">
+        <div id="budgetBarFill" class="progress-fill"></div>
+      </div>
+      <p id="budgetStatusText" class="budget-status">No monthly budget set yet.</p>
+    </section>
+
+    <section class="charts-grid">
+      <div class="card chart-card">
+        <h3>Expenses by Category</h3>
+        <div class="chart-wrap">
+          <canvas id="categoryChart"></canvas>
+        </div>
+      </div>
+      <div class="card chart-card">
+        <h3>Income vs. Expense</h3>
+        <div class="chart-wrap">
+          <canvas id="comparisonChart"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h3>Category Breakdown</h3>
+      <ul id="categorySummaryList" class="recent-list"></ul>
+    </section>
+  </main>
+
+  <script src="js/storage.js"></script>
+  <script src="js/charts.js"></script>
+</body>
+</html>
