@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard | FinanceFlow</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <h1>FinanceFlow</h1>
+      <p class="subtitle">Personal Finance & Expense Tracker</p>
+    </div>
+    <nav class="nav-links">
+      <a href="index.html" class="nav-link active">Dashboard</a>
+      <a href="transactions.html" class="nav-link">Transactions</a>
+      <a href="analytics.html" class="nav-link">Analytics</a>
+      <a href="data.html" class="nav-link">Data & Export</a>
+    </nav>
+    <div class="topbar-actions">
+      <button id="navLoadSampleBtn" class="btn btn-secondary">Load Sample Data</button>
+      <button id="themeToggle" class="btn btn-outline">Dark Mode</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="page-header">
+      <div>
+        <h2>Dashboard Overview</h2>
+        <p class="subtitle">Quick snapshot of your balance, savings, and latest activity</p>
+      </div>
+      <div class="quick-actions">
+        <a href="transactions.html" class="btn btn-primary">+ Add Transaction</a>
+        <a href="analytics.html" class="btn btn-secondary">View Charts</a>
+      </div>
+    </div>
+
+    <section class="summary-grid">
+      <div class="card stat-card">
+        <span>Total Balance</span>
+        <h2 id="totalBalance">₹0</h2>
+      </div>
+      <div class="card stat-card income">
+        <span>Total Income</span>
+        <h2 id="totalIncome">₹0</h2>
+      </div>
+      <div class="card stat-card expense">
+        <span>Total Expenses</span>
+        <h2 id="totalExpense">₹0</h2>
+      </div>
+      <div class="card stat-card">
+        <span>Savings Rate</span>
+        <h2 id="savingsRate">0%</h2>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-row">
+        <h3>Monthly Budget Snapshot</h3>
+        <a href="analytics.html" class="text-link">Manage Budget →</a>
+      </div>
+      <div class="progress-track">
+        <div id="dashBudgetFill" class="progress-fill"></div>
+      </div>
+      <p id="dashBudgetText" class="budget-status">No monthly budget set yet.</p>
+    </section>
+
+    <section class="card">
+      <div class="section-row">
+        <h3>Recent Activity</h3>
+        <a href="transactions.html" class="text-link">View All Transactions →</a>
+      </div>
+      <ul id="recentList" class="recent-list"></ul>
+    </section>
+  </main>
+
+  <script src="js/storage.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>
