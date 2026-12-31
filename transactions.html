@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Transactions | FinanceFlow</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <h1>FinanceFlow</h1>
+      <p class="subtitle">Personal Finance & Expense Tracker</p>
+    </div>
+    <nav class="nav-links">
+      <a href="index.html" class="nav-link">Dashboard</a>
+      <a href="transactions.html" class="nav-link active">Transactions</a>
+      <a href="analytics.html" class="nav-link">Analytics</a>
+      <a href="data.html" class="nav-link">Data & Export</a>
+    </nav>
+    <div class="topbar-actions">
+      <button id="navLoadSampleBtn" class="btn btn-secondary">Load Sample Data</button>
+      <button id="themeToggle" class="btn btn-outline">Dark Mode</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="page-header">
+      <div>
+        <h2>Transactions Manager</h2>
+        <p class="subtitle">Add, edit, search, and filter all income and expenses</p>
+      </div>
+    </div>
+
+    <section class="card">
+      <h3 id="formHeading">Add Transaction</h3>
+      <form id="txForm" class="tx-form">
+        <div class="form-row">
+          <input type="text" id="txTitle" placeholder="Title (e.g., Metro recharge)" required />
+          <input type="number" id="txAmount" placeholder="Amount (₹)" min="1" step="0.01" required />
+        </div>
+        <div class="form-row three-col">
+          <select id="txType">
+            <option value="expense">Expense</option>
+            <option value="income">Income</option>
+          </select>
+          <select id="txCategory">
+            <option value="Food">Food</option>
+            <option value="Travel">Travel</option>
+            <option value="Bills">Bills</option>
+            <option value="Shopping">Shopping</option>
+            <option value="Salary">Salary</option>
+            <option value="Other">Other</option>
+          </select>
+          <input type="date" id="txDate" required />
+        </div>
+        <p id="formError" class="error-text"></p>
+        <div class="form-actions">
+          <button type="submit" id="txSubmitBtn" class="btn btn-primary">Add Transaction</button>
+          <button type="button" id="cancelEditBtn" class="btn btn-secondary hidden">Cancel Edit</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card">
+      <div class="list-header">
+        <h3>All Transactions</h3>
+        <div class="filters">
+          <input type="text" id="searchInput" placeholder="Search title..." />
+          <select id="filterType">
+            <option value="all">All Types</option>
+            <option value="income">Income</option>
+            <option value="expense">Expense</option>
+          </select>
+          <select id="filterCategory">
+            <option value="all">All Categories</option>
+            <option value="Food">Food</option>
+            <option value="Travel">Travel</option>
+            <option value="Bills">Bills</option>
+            <option value="Shopping">Shopping</option>
+            <option value="Salary">Salary</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Title</th>
+              <th>Category</th>
+              <th>Type</th>
+              <th>Amount</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="txList"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/storage.js"></script>
+  <script src="js/transactions.js"></script>
+</body>
+</html>
