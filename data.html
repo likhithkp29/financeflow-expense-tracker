@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Data & Export | FinanceFlow</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <h1>FinanceFlow</h1>
+      <p class="subtitle">Personal Finance & Expense Tracker</p>
+    </div>
+    <nav class="nav-links">
+      <a href="index.html" class="nav-link">Dashboard</a>
+      <a href="transactions.html" class="nav-link">Transactions</a>
+      <a href="analytics.html" class="nav-link">Analytics</a>
+      <a href="data.html" class="nav-link active">Data & Export</a>
+    </nav>
+    <div class="topbar-actions">
+      <button id="navLoadSampleBtn" class="btn btn-secondary">Load Sample Data</button>
+      <button id="themeToggle" class="btn btn-outline">Dark Mode</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="page-header">
+      <div>
+        <h2>Data & Report Management</h2>
+        <p class="subtitle">Load demo records, export to Excel/CSV, or reset local storage</p>
+      </div>
+    </div>
+
+    <section class="summary-grid">
+      <div class="card stat-card">
+        <span>Saved Transactions</span>
+        <h2 id="storedCount">0</h2>
+      </div>
+      <div class="card stat-card">
+        <span>Active Monthly Budget</span>
+        <h2 id="storedBudget">Not Set</h2>
+      </div>
+    </section>
+
+    <section class="data-grid">
+      <div class="card">
+        <h3>Load Sample Data</h3>
+        <p class="card-desc">Populate the app with realistic demo transactions and a sample ₹9,000 budget for quick testing or presentations.</p>
+        <button id="loadSampleBtn" class="btn btn-primary">Load Sample Data</button>
+      </div>
+
+      <div class="card">
+        <h3>Export CSV Report</h3>
+        <p class="card-desc">Download all saved transactions as an <code>expenses.csv</code> spreadsheet compatible with Excel and Google Sheets.</p>
+        <button id="exportCsvBtn" class="btn btn-secondary">Download CSV</button>
+      </div>
+
+      <div class="card">
+        <h3>Clear All Data</h3>
+        <p class="card-desc">Permanently erase all saved transactions and budget limits from your browser's local storage.</p>
+        <button id="clearDataBtn" class="btn btn-danger">Clear All Data</button>
+      </div>
+    </section>
+
+    <p id="dataMessage" class="status-banner hidden"></p>
+  </main>
+
+  <script src="js/storage.js"></script>
+</body>
+</html>
